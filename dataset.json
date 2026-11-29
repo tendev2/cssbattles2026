@@ -50686,5 +50686,13 @@
       "#411C56"
     ],
     "code": "<style>*{border:5vw solid#411c56;border-radius:95q 0 0 95q/mod(90%,183q);margin:10%100;padding:30 20 6%10}&{corner-shape:notch;background:#dc26"
+  },
+  {
+    "image": "images/2026/11/Nov_28.png",
+    "colors": [
+      "#479ABF",
+      "#394257"
+    ],
+    "code": "<style>*{border-radius:1in;color:#323b;box-shadow:0 60px,0-63q,63q 0,-63q 0;background:#479abf;margin:125 190;*{zoom:3;margin:-55-5 65"
   }
 ]
