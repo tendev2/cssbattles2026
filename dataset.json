@@ -50702,5 +50702,13 @@
       "#B1B34C"
     ],
     "code": "<style>*{background:radial-gradient(1q,#222730.8px,#B1B34C 0 5vw,#222730)50%/30vw;*{border-radius:50%50%0;zoom:25;rotate:45deg;margin:3 5"
+  },
+  {
+    "image": "images/2026/11/Nov_30.png",
+    "colors": [
+      "#0B1E41",
+      "#8D3F63"
+    ],
+    "code": "<body bgcolor=0B1E4><style>*{zoom:2.24;border-image:radial-gradient(70Q 44Q,#8d3f63 99.5%,#0000)34 50%/51%94Q;*{margin:14.65 17"
   }
 ]
