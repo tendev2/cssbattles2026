@@ -50710,5 +50710,14 @@
       "#8D3F63"
     ],
     "code": "<body bgcolor=0B1E4><style>*{zoom:2.24;border-image:radial-gradient(70Q 44Q,#8d3f63 99.5%,#0000)34 50%/51%94Q;*{margin:14.65 17"
+  },
+  {
+    "image": "images/2026/12/Dec_01.png",
+    "colors": [
+      "#B0BFDA",
+      "#DCD281",
+      "#323A6F"
+    ],
+    "code": "<body bgcolor=B0BFDA text=DCD28 style=margin:50+88%50-92;box-shadow:182q+5vw+0-5vw,2in+0#323A6F,267q+0>"
   }
 ]
