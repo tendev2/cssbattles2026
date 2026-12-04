@@ -50746,5 +50746,14 @@
       "#823D3D"
     ],
     "code": "<style>*{background:image(#FCFCFC)0%36%/1%50vw space#823D3D;border-inline:solid 75pt#C9B37B;*{margin:90-40 50"
+  },
+  {
+    "image": "images/2026/12/Dec_03.png",
+    "colors": [
+      "#492FB0",
+      "#DB5EAD",
+      "#FFFFFF"
+    ],
+    "code": "<style>&{border-radius:0 0 0 50vh;corner-shape:notch;margin:65 115;color:492FB0;box-shadow:0 0 0 11Q#db5ead,inset 11Q -11Q,0 0 0 9in"
   }
 ]
