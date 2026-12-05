@@ -50755,5 +50755,14 @@
       "#FFFFFF"
     ],
     "code": "<style>&{border-radius:0 0 0 50vh;corner-shape:notch;margin:65 115;color:492FB0;box-shadow:0 0 0 11Q#db5ead,inset 11Q -11Q,0 0 0 9in"
+  },
+  {
+    "image": "images/2026/12/Dec_04.png",
+    "colors": [
+      "#DFDCA3",
+      "#474141",
+      "#C46161"
+    ],
+    "code": "<style>*{*{margin:-33%37;zoom:5}background:#658 radial-gradient(6vh 6%,#c46161 5ch,#ffac 0 90q,#3319 0 639%,#ffac"
   }
 ]
