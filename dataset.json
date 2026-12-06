@@ -50764,5 +50764,13 @@
       "#C46161"
     ],
     "code": "<style>*{*{margin:-33%37;zoom:5}background:#658 radial-gradient(6vh 6%,#c46161 5ch,#ffac 0 90q,#3319 0 639%,#ffac"
+  },
+  {
+    "image": "images/2026/12/Dec_05.png",
+    "colors": [
+      "#3A2568",
+      "#9D92C8"
+    ],
+    "code": "<style>*{background:image(#3a2568)0/3px 2px space#9d92c8;*{zoom:50;margin:.2;border-image:image(#9d92c8)4/.8px"
   }
 ]
