@@ -50788,5 +50788,14 @@
       "#9D92C8"
     ],
     "code": "<style>*{background:image(#3a2568)0/3px 2px space#9d92c8;*{zoom:50;margin:.2;border-image:image(#9d92c8)4/.8px"
+  },
+  {
+    "image": "images/2026/12/Dec_06.png",
+    "colors": [
+      "#394257",
+      "#668884",
+      "#EED9D9"
+    ],
+    "code": "<p><style>*{margin:100 60;--a:#668884;background:#394257;+*{--a:#EED9D9}border-image:1/0 5ch/5ch 0 image(var(--a"
   }
 ]
