@@ -5,42 +5,65 @@ const { chromium } = require('playwright');
 // Set to a number (e.g. 3) to cap submissions per target, or null for all
 const MAX_SUBMISSIONS_PER_TARGET = 1;
 const DATASET_FILE = path.join(__dirname, 'dataset.json');
+const DATA_DIR = path.join(__dirname, 'data');
 
-function appendTargetToDataset(datasetPath, relImagePath, colors, submissions) {
-  const validSubmissions = Array.isArray(submissions)
-    ? submissions.filter((s) => typeof s === 'string' && s.trim().length > 0)
-    : [];
+const MONTHS = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
 
-  if (!relImagePath || validSubmissions.length === 0) {
-    console.log('Skipping dataset update: missing image or valid submissions.');
-    return;
-  }
+// ---------------------------------------------------------------------------
+// Dataset building
+// ---------------------------------------------------------------------------
 
-  const selected =
-    typeof MAX_SUBMISSIONS_PER_TARGET === 'number'
-      ? validSubmissions.slice(0, MAX_SUBMISSIONS_PER_TARGET)
-      : validSubmissions;
+function buildDatasetFromDayFiles(dataDir, maxPerTarget) {
+  const dataset = [];
 
-  let dataset = [];
-  if (fs.existsSync(datasetPath)) {
-    const raw = fs.readFileSync(datasetPath, 'utf8').trim();
-    if (raw) {
-      dataset = JSON.parse(raw);
+  const files = fs
+    .readdirSync(dataDir)
+    .filter((f) => /^submissions_results_\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .sort(); // chronological order
+
+  for (const file of files) {
+    let raw;
+    try {
+      raw = JSON.parse(fs.readFileSync(path.join(dataDir, file), 'utf8'));
+    } catch (err) {
+      console.warn(`Skipping unparseable day file ${file}: ${err.message}`);
+      continue;
+    }
+
+    if (!raw || !raw.target || !raw.date) continue;
+
+    // Derive the local image path from the date, same convention the scraper uses
+    const [year, month, day] = raw.date.split('-');
+    const relImagePath = `images/${year}/${month}/${MONTHS[Number(month) - 1]}_${day}.png`;
+
+    const submissions = (raw.submissions || []).filter(
+      (s) => typeof s === 'string' && s.trim().length > 0
+    );
+
+    const selected =
+      typeof maxPerTarget === 'number'
+        ? submissions.slice(0, maxPerTarget)
+        : submissions;
+
+    for (const code of selected) {
+      dataset.push({ image: relImagePath, colors: raw.colors || [], code });
     }
   }
 
-  const normalizedColors = Array.isArray(colors) ? colors : [];
-  for (const code of selected) {
-    dataset.push({
-      image: relImagePath,
-      colors: normalizedColors,
-      code,
-    });
-  }
-
-  fs.writeFileSync(datasetPath, JSON.stringify(dataset, null, 2));
-  console.log(`Added ${selected.length} entries for ${relImagePath} to ${datasetPath}`);
+  return dataset;
 }
+
+function writeDataset(datasetPath, dataset) {
+  fs.writeFileSync(datasetPath, JSON.stringify(dataset, null, 2));
+  console.log(`Rebuilt ${datasetPath} with ${dataset.length} entries.`);
+}
+
+// ---------------------------------------------------------------------------
+// Scraper
+// ---------------------------------------------------------------------------
 
 (async () => {
   const yesterday = new Date();
@@ -79,9 +102,11 @@ function appendTargetToDataset(datasetPath, relImagePath, colors, submissions) {
   }
 
   console.log('Waiting for elements to load...');
-  await page.waitForSelector('.submissions-list__item', { timeout: 20000 }).catch(() => {
-    console.log('Submission items took long to load or are unavailable.');
-  });
+  await page
+    .waitForSelector('.submissions-list__item', { timeout: 20000 })
+    .catch(() => {
+      console.log('Submission items took long to load or are unavailable.');
+    });
 
   // Extract page data: image URL, colors, and submissions
   const scrapedData = await page.evaluate(() => {
@@ -113,19 +138,12 @@ function appendTargetToDataset(datasetPath, relImagePath, colors, submissions) {
     };
   });
 
-  let savedRelImagePath = null;
-
   // Download the target image to images/year/month/
   if (scrapedData.targetImage) {
-    const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-    const monthName = months[yesterday.getMonth()];
+    const monthName = MONTHS[yesterday.getMonth()];
     const imageName = `${monthName}_${String(yesterday.getDate()).padStart(2, '0')}.png`;
 
-    const year = dateString.split('-')[0];
-    const month = dateString.split('-')[1];
+    const [year, month] = dateString.split('-');
     const imageDir = path.join(__dirname, 'images', year, month);
     fs.mkdirSync(imageDir, { recursive: true });
 
@@ -134,7 +152,6 @@ function appendTargetToDataset(datasetPath, relImagePath, colors, submissions) {
       const imageBuffer = await imageResponse.body();
       const imagePath = path.join(imageDir, imageName);
       fs.writeFileSync(imagePath, imageBuffer);
-      savedRelImagePath = path.relative(__dirname, imagePath).split(path.sep).join('/');
       console.log(`Saved image to ${imagePath}`);
     } else {
       console.log(`Failed to download image: ${imageResponse.status()}`);
@@ -153,20 +170,17 @@ function appendTargetToDataset(datasetPath, relImagePath, colors, submissions) {
     submissions: scrapedData.submissions,
   };
 
-  const outputDir = path.join(__dirname, 'data');
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
-  }
+  fs.mkdirSync(DATA_DIR, { recursive: true });
 
-  const filePath = path.join(outputDir, `submissions_results_${dateString}.json`);
+  const filePath = path.join(DATA_DIR, `submissions_results_${dateString}.json`);
   fs.writeFileSync(filePath, JSON.stringify(jsonData, null, 2));
   console.log(`Successfully saved data to ${filePath}`);
 
-  // Append entries for this scraped target into dataset.json
-  appendTargetToDataset(
+  // Rebuild dataset.json from all day files (idempotent, conflict-free).
+  // If a day file for today failed to scrape (no submissions), keep yesterday's
+  // day file out of the dataset rather than crashing on missing data.
+  writeDataset(
     DATASET_FILE,
-    savedRelImagePath,
-    scrapedData.colors,
-    scrapedData.submissions
+    buildDatasetFromDayFiles(DATA_DIR, MAX_SUBMISSIONS_PER_TARGET)
   );
 })();
