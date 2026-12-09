@@ -5,7 +5,7 @@
   "description": "Daily CSSBattle scraper",
   "scripts": {
     "scrape": "node scrape.js",
-    "build-dataset": "node build-dataset.js"
+    "build-dataset": "node scrape.js --dataset-only"
   },
   "dependencies": {
     "playwright": "^1.49.0"
