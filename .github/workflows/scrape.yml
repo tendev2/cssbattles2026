@@ -42,10 +42,10 @@ jobs:
           git commit -m "chore: add CSSBattle data and dataset for $(date -u +%F)"
 
           if ! git pull --rebase --autostash origin main; then
-            echo "Rebase conflict detected—regenerating dataset.json from merged data files..."
+            echo "Rebase conflict detected—rebuilding dataset.json without Playwright..."
             git checkout --ours dataset.json || true
-            npm run scrape
-            git add data/ images/ dataset.json
+            npm run build-dataset
+            git add dataset.json
             GIT_EDITOR=true git rebase --continue
           fi
 
