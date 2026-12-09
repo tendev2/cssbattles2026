@@ -19,6 +19,10 @@ const MONTHS = [
 function buildDatasetFromDayFiles(dataDir, maxPerTarget) {
   const dataset = [];
 
+  if (!fs.existsSync(dataDir)) {
+    return dataset;
+  }
+
   const files = fs
     .readdirSync(dataDir)
     .filter((f) => /^submissions_results_\d{4}-\d{2}-\d{2}\.json$/.test(f))
@@ -65,7 +69,7 @@ function writeDataset(datasetPath, dataset) {
 // Scraper
 // ---------------------------------------------------------------------------
 
-(async () => {
+async function runScraper() {
   const yesterday = new Date();
   yesterday.setDate(yesterday.getDate() - 1);
   const dateString = yesterday.toISOString().split('T')[0];
@@ -110,23 +114,19 @@ function writeDataset(datasetPath, dataset) {
 
   // Extract page data: image URL, colors, and submissions
   const scrapedData = await page.evaluate(() => {
-    // 1. Extract Target Image URL
     const imgElement = document.querySelector('img.levelpage__target');
     const targetImage = imgElement ? imgElement.src : null;
 
-    // 2. Extract Colors
     const colorButtons = document.querySelectorAll('.colors-list__color');
     const colors = Array.from(colorButtons)
       .map((btn) => btn.textContent.trim())
       .filter((color) => color.startsWith('#'));
 
-    // 3. Extract Submissions
     const items = document.querySelectorAll('.submissions-list__item');
     const submissions = Array.from(items)
       .map((item) => {
         const codeElement = item.querySelector('.submissions-list__code');
         if (!codeElement) return null;
-        // Strip character count badge and separator (e.g., "91› ")
         return codeElement.textContent.trim().replace(/^\d+›\s*/, '');
       })
       .filter(Boolean);
@@ -162,7 +162,6 @@ function writeDataset(datasetPath, dataset) {
 
   await browser.close();
 
-  // Construct final JSON output matching required format
   const jsonData = {
     date: dateString,
     target: scrapedData.targetImage,
@@ -175,10 +174,19 @@ function writeDataset(datasetPath, dataset) {
   const filePath = path.join(DATA_DIR, `submissions_results_${dateString}.json`);
   fs.writeFileSync(filePath, JSON.stringify(jsonData, null, 2));
   console.log(`Successfully saved data to ${filePath}`);
+}
 
-  // Rebuild dataset.json from all day files (idempotent, conflict-free).
-  // If a day file for today failed to scrape (no submissions), keep yesterday's
-  // day file out of the dataset rather than crashing on missing data.
+// ---------------------------------------------------------------------------
+// Entrypoint
+// ---------------------------------------------------------------------------
+
+(async () => {
+  const datasetOnly = process.argv.includes('--dataset-only');
+
+  if (!datasetOnly) {
+    await runScraper();
+  }
+
   writeDataset(
     DATASET_FILE,
     buildDatasetFromDayFiles(DATA_DIR, MAX_SUBMISSIONS_PER_TARGET)
