@@ -40,5 +40,11 @@ jobs:
           git add data/ images/ dataset.json
           git diff --cached --quiet && echo "No new data or dataset changes to commit" && exit 0
           git commit -m "chore: add CSSBattle data and dataset for $(date -u +%F)"
-          git pull --rebase --autostash origin main
+          if ! git pull --rebase --autostash origin main; then
+            echo "Rebase conflict detected, regenerating dataset.json and continuing..."
+            git checkout origin/main -- dataset.json
+            npm run scrape
+            git add dataset.json
+            git -c core.editor=true rebase --continue
+          fi
           git push
