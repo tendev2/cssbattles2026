@@ -702,5 +702,15 @@
       "#6159C6"
     ],
     "code": "<style>*{border-image:image(#6DBAB7)1/34%5ch/5q 0;*{color:6159C6;margin:125 160;box-shadow:116q 0,-116q 0;font:0'"
+  },
+  {
+    "image": "images/2026/12/Dec_09.png",
+    "colors": [
+      "#62306D",
+      "#E38F66",
+      "#AA445F",
+      "#F7EC7D"
+    ],
+    "code": "<p><h2><h1><h3><h4><h3><h1><h2><h1><style>h2,h3{--a:at 98%0,#F7EC7D}h3,h4{scale:-1}*{padding:15;*{margin:45 95;*{margin:10;--a:at 2%0,#AA445F;float:left}background:radial-gradient(var(--a,)31q,#E38F66 0 393%,#62306D"
   }
 ]
