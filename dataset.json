@@ -712,5 +712,13 @@
       "#F7EC7D"
     ],
     "code": "<p><h2><h1><h3><h4><h3><h1><h2><h1><style>h2,h3{--a:at 98%0,#F7EC7D}h3,h4{scale:-1}*{padding:15;*{margin:45 95;*{margin:10;--a:at 2%0,#AA445F;float:left}background:radial-gradient(var(--a,)31q,#E38F66 0 393%,#62306D"
+  },
+  {
+    "image": "images/2026/12/Dec_10.png",
+    "colors": [
+      "#FADE8B",
+      "#469DBA"
+    ],
+    "code": "<style>*{background:#fade8b;border:32Q solid#469dba;scale:-1;margin:-31;border-shape:shape(from 58%0,vline to 41%,arc to 28%41%of 1Q"
   }
 ]
