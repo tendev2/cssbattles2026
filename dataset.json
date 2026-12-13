@@ -729,5 +729,14 @@
       "#F5D6B4"
     ],
     "code": "<style>*{*{margin:35%50}border-image:5/50%radial-gradient(8q,#F5D6B4 2in,#E3516E,3237%,#1D2C3F"
+  },
+  {
+    "image": "images/2026/12/Dec_12.png",
+    "colors": [
+      "#7E6293",
+      "#DE817E",
+      "#EBE77E"
+    ],
+    "code": "<style>&{margin:125 175;background:image(#de817e)50%/15lh 5lh space#7e6293;color:ebe77e;box-shadow:0 0 0 5vw,5lh 0,-5lh 0"
   }
 ]
