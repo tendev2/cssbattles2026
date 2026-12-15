@@ -2,8 +2,8 @@ name: Daily CSSBattle Scraper
 
 on:
   schedule:
-    # Runs daily at 01:17 UTC (off the top of the hour to reduce schedule delays)
-    - cron: '17 1 * * *'
+    # Runs daily at 03:17 UTC (off the top of the hour to reduce schedule delays)
+    - cron: '17 3 * * *'
   workflow_dispatch:
 
 concurrency:
