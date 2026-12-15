@@ -747,5 +747,14 @@
       "#E76F51"
     ],
     "code": "<style>&{border-image:radial-gradient(9q,#0000.95in,#FAF3E3)83/50%0;background:radial-gradient(1q,#E76F51 5vw,#DA32 0 5ch,#1E3A5F"
+  },
+  {
+    "image": "images/2026/12/Dec_14.png",
+    "colors": [
+      "#F8B140",
+      "#CF6939",
+      "#2F434E"
+    ],
+    "code": "<style>*{*{margin:3 5}zoom:5;background:46%90vh/81px 800%radial-gradient(1q,#2f434e 6px,#cf6939 0 25px,#f8b140"
   }
 ]
