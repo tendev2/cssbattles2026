@@ -756,5 +756,13 @@
       "#2F434E"
     ],
     "code": "<style>*{*{margin:3 5}zoom:5;background:46%90vh/81px 800%radial-gradient(1q,#2f434e 6px,#cf6939 0 25px,#f8b140"
+  },
+  {
+    "image": "images/2026/12/Dec_15.png",
+    "colors": [
+      "#668884",
+      "#E3D696"
+    ],
+    "code": "<style>*{margin:87em 77;background:radial-gradient(1q,#668984 195em,#E3D696);border-image:image(#E3D696)50%/.7lh 41.2%/76q 37em;font:8%/4lh'"
   }
 ]
