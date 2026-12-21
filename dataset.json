@@ -798,5 +798,14 @@
       "#3A501E"
     ],
     "code": "<p><p><p><style>&{margin:80 130;box-shadow:0 0 0 5vw#0007,0 0 0 5ch#6E983A;*{margin:0-48 25;height:30;background:#BCE48C"
+  },
+  {
+    "image": "images/2026/12/Dec_20.png",
+    "colors": [
+      "#E9D8A6",
+      "#CA6702",
+      "#001219"
+    ],
+    "code": "<p> <style>*{background:radial-gradient(1q,#001219 5vh,#CA6702 0 2cm,#E9D8A6)0-5vh;*{border-radius:11q;margin:25 60;zoom:2;*{margin:37%0 0;clip-path:polygon(50%-28q,69%20q,0 99q"
   }
 ]
