@@ -816,5 +816,13 @@
       "#EAAC8B"
     ],
     "code": "<p><style>*{margin:-24;padding:4;background:radial-gradient(#eaac8b 5pc,#355070 0);+*{margin:58%41%177;box-shadow:0 55vh 0 50vw#6d597a"
+  },
+  {
+    "image": "images/2026/12/Dec_22.png",
+    "colors": [
+      "#C4B365",
+      "#355070"
+    ],
+    "code": "<style>*{margin:0;scale:-1;border-image:round 50%94/0 0 50%20%radial-gradient(#355070 40pt,#c4b365 0"
   }
 ]
