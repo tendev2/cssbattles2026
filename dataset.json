@@ -824,5 +824,14 @@
       "#355070"
     ],
     "code": "<style>*{margin:0;scale:-1;border-image:round 50%94/0 0 50%20%radial-gradient(#355070 40pt,#c4b365 0"
+  },
+  {
+    "image": "images/2026/12/Dec_23.png",
+    "colors": [
+      "#E38F66",
+      "#FFFFFF",
+      "#2F2F2F"
+    ],
+    "code": "<style>*{background:#2f2f2f;scale:-1;font:9%a;box-shadow:63Q 0 0 8mm#fff,0 0 0 233em#e38f66;border-shape:circle(21Q"
   }
 ]
