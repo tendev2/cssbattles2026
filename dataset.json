@@ -833,5 +833,15 @@
       "#2F2F2F"
     ],
     "code": "<style>*{background:#2f2f2f;scale:-1;font:9%a;box-shadow:63Q 0 0 8mm#fff,0 0 0 233em#e38f66;border-shape:circle(21Q"
+  },
+  {
+    "image": "images/2026/12/Dec_24.png",
+    "colors": [
+      "#F3E8D6",
+      "#E9C46A",
+      "#2A9D8F",
+      "#264653"
+    ],
+    "code": "<style>*{margin:0-5-90 90;box-shadow:9ch 84q#e9c46a,7pc 42q#2a9d8f,4cm 0#264653}&{rotate:135deg;margin:82 2 47%283;background:#db85"
   }
 ]
