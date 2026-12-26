@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-25",
+  "target": "https://firebasestorage.googleapis.com/v0/b/cssbattleapp.appspot.com/o/user%2Fe6YbeBahWNPT7VpE2rE2p85byxa2%2Ftargets%2Ftarget_Xg6LRAZ.png?alt=media",
+  "colors": [
+    "#DCE8E4",
+    "#2B3A67",
+    "#E94F37"
+  ],
+  "submissions": [
+    "<style>*{background:radial-gradient(1q,#2B3A67,5vw,#DCE8E4 0 53q,#6602 0 15ex,#DCE8E4),repeating-conic-gradient(#237,45deg,#fd4c3f 0 25%",
+    "<style>&{background:radial-gradient(1q,#2b3a67 5vw,#dce8e4 0 53q,#6002 0 110px,#dce8e4),repeating-conic-gradient(#247,12.5%,#fd5b3f 0 25%",
+    "<style>&{background:radial-gradient(1Q,#2b3a67 21Q,#dce8e4 0 53Q,#0000 0 15ex,#dce8e4),repeating-conic-gradient(#2b3a67,12.5%,#e94f37 0 25%",
+    "<style>&{background:radial-gradient(1Q,#2b3a67 5vw,#dce8e4 0 53Q,#0000 0 15ex,#dce8e4),repeating-conic-gradient(#2b3a67,12.5%,#e94f37 0 25%",
+    "<style>*{background:radial-gradient(1q,#2B3A67 5vw,#DCE8E4 0 53q,#0000 0 15ex,#DCE8E4),repeating-conic-gradient(#125A 0 45deg,#E94F37 0 25%",
+    "<style>&{background:radial-gradient(1q,#2B3A67,5vw,#DCE8E4 0 53q,#0000 0 110px,#DCE8E4),repeating-conic-gradient(#2B3A67,45deg,#E94F37 0 25%",
+    "<style>&{background:radial-gradient(1q,#2B3A67 5vw,#DCE8E4 0 53q,#0000 0 110px,#DCE8E4),repeating-conic-gradient(#2B3A67,45deg,#E94F37 0 25%",
+    "<style>&{background:radial-gradient(1q,#2B3A67,5vw,#DCE8E4 0 53q,#0000 0 110px,#DCE8E4),repeating-conic-gradient(#2B3A67,12.5%,#E94F37 0 25%",
+    "<style>&{background:radial-gradient(1q,#2B3A67 5vw,#DCE8E4 0 53q,#0000 0 15ex,#DCE8E4),repeating-conic-gradient(#2B3A67 0 12.5%,#E94F37 0 25%"
+  ]
+}
