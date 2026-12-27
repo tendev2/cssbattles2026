@@ -852,5 +852,14 @@
       "#E94F37"
     ],
     "code": "<style>*{background:radial-gradient(1q,#2B3A67,5vw,#DCE8E4 0 53q,#6602 0 15ex,#DCE8E4),repeating-conic-gradient(#237,45deg,#fd4c3f 0 25%"
+  },
+  {
+    "image": "images/2026/12/Dec_26.png",
+    "colors": [
+      "#DCE8F2",
+      "#1D3557",
+      "#E63976"
+    ],
+    "code": "<body bgcolor=1d3557><style>&{zoom:3.32;margin:22%44q;background:#58b3;box-shadow:-8q -8q 0 1q#1d3557,8q 8q 0 1q#e63976"
   }
 ]
