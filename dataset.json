@@ -870,5 +870,15 @@
       "#D4AF89"
     ],
     "code": "<dl><dt><dl><style>dl{color:D4AF89}&{background:#0532;*{color:5B2A86;height:284;rotate:90deg;border-shape:inset(57%87q 82px round 22q)inset(0 33vw 0 53vw"
+  },
+  {
+    "image": "images/2026/12/Dec_28.png",
+    "colors": [
+      "#19262F",
+      "#B5DF4D",
+      "#6A9A3B",
+      "#F2FBCF"
+    ],
+    "code": "<dl><p><style>*{offset:ray(0deg);background:#19262f;color:6a9a3b;box-shadow:0 0 0 26q#f2fbcf,53q 0 0 18q#b5df4d,53q 53q 0 9q,25vw 0 0 9q;border-shape:circle(.3vw"
   }
 ]
