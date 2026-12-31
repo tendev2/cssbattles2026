@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-30",
+  "target": "https://firebasestorage.googleapis.com/v0/b/cssbattleapp.appspot.com/o/user%2Fe6YbeBahWNPT7VpE2rE2p85byxa2%2Ftargets%2Ftarget_WxFGL2Q.png?alt=media",
+  "colors": [
+    "#F3E8D2",
+    "#1D4866",
+    "#F15B45",
+    "#FFC145"
+  ],
+  "submissions": [
+    "<style>*{margin:20 80 55 45;*{--a:#ffc145,74Q,#1d4866}background:5ch 5ch fixed radial-gradient(1Q,var(--a,#f15b45,74Q,#db75",
+    "<style>*{margin:20 80 55 45;*{--b:#ffc145 74Q,#1d4866}background:5ch 5ch fixed radial-gradient(1Q,var(--b,#f15b45 74Q,#db75",
+    "<style>*{*{--c:#FFC145 74q,#1D4866}margin:20 80 55 45;background:fixed 5ch 5ch radial-gradient(1q,var(--c,#F15B45 74q,#DB75",
+    "<style>*{margin:20 80 55 45;*{--a:#FFC145 74q,#1D4866}background:5ch 5ch fixed radial-gradient(1q,var(--a,#F15B45 74q,#DB75",
+    "<style>*{*{--a:#ffc145 74q,#1d4866}margin:20 80 55 45;background:5ch 5ch fixed radial-gradient(1q,var(--a,#f15b45 74q,#db75",
+    "<style>*{*{--a:#FFC145,74q,#1D4866}margin:20 80 55 45;background:5ch 5ch fixed radial-gradient(1q,var(--a,#F15B45,74q,#DB75",
+    "<style>*{margin:20 80 55 45;*{--g:#FFC145 74q,#1D4866}background:5ch 5ch fixed radial-gradient(1q,var(--g,#F15B45 74q,#EDBA",
+    "<style>*{margin:20 80 55 45;*{--x:#FFC145 74q,#1D4866}background:5ch 5ch fixed radial-gradient(1q,var(--x,#F15B45 74q,#DB75",
+    "<style>*{*{--a:#ffc145 74Q,#1d4866}margin:20 80 55 45;background:fixed 5ch 5ch radial-gradient(1Q,var(--a,#f15b45 74Q,#db75"
+  ]
+}
