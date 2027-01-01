@@ -900,5 +900,14 @@
       "#FFC145"
     ],
     "code": "<style>*{margin:20 80 55 45;*{--a:#ffc145,74Q,#1d4866}background:5ch 5ch fixed radial-gradient(1Q,var(--a,#f15b45,74Q,#db75"
+  },
+  {
+    "image": "images/2026/12/Dec_31.png",
+    "colors": [
+      "#FBE8E0",
+      "#E0477D",
+      "#3B2C85"
+    ],
+    "code": "<p><style>*{margin:150 130;*{margin:-60 80;padding:60;scale:-1;border-radius:50%0 50%50%;font:4%a}background:#d512 radial-gradient(#e0477d 34em,#3b2c85 0 860em,#e0477d 0"
   }
 ]
