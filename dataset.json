@@ -909,5 +909,14 @@
       "#3B2C85"
     ],
     "code": "<p><style>*{margin:150 130;*{margin:-60 80;padding:60;scale:-1;border-radius:50%0 50%50%;font:4%a}background:#d512 radial-gradient(#e0477d 34em,#3b2c85 0 860em,#e0477d 0"
+  },
+  {
+    "image": "images/2027/01/Jan_01.png",
+    "colors": [
+      "#A9DCEF",
+      "#E8463C",
+      "#14304D"
+    ],
+    "code": "<p>x<p>x<style>*{background:radial-gradient(1q,#e8463c,6.25em,#14304d 2lh,#ade)5ch/90%fixed;p{margin:50;font:0/53q'"
   }
 ]
